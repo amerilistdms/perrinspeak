@@ -55,6 +55,7 @@ export default function ResidentsPage() {
               </Link>{" "}
               and provide supporting documentation as part of the screening process. All applications are reviewed in accordance with applicable laws and established rental criteria.
             </p>
+            <GoldLink href="/apply">Rental Application</GoldLink>
           </div>
         </div>
       </section>

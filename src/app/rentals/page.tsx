@@ -117,8 +117,11 @@ export default function RentalsPage() {
               Property?
             </h2>
             <p className="mt-6 max-w-[560px] font-mono text-[15px] leading-[24.75px] text-[#1e211f]">
-              We encourage prospective residents to contact us for additional information or to arrange a property tour.
+              We encourage prospective residents to contact us for additional information or to arrange a property tour. Ready to apply? Start the rental application.
             </p>
+            <GoldLink href="/apply" className="mt-8">
+              Rental Application
+            </GoldLink>
           </div>
           <div className="bg-[#eee] p-6 sm:p-8">
             <FormSlot formId={form123.contact}>
@@ -179,7 +182,7 @@ export default function RentalsPage() {
               <span className="text-[#b38a44]">Description:</span> Spacious residential rental with updated interiors and comfortable living spaces.
             </p>
             <div className="mt-6">
-              <GoldLink href="/apply">View Details</GoldLink>
+              <GoldLink href="/apply">Apply</GoldLink>
             </div>
           </article>
           <div className="relative mt-10 hidden h-[640px] lg:absolute lg:top-[4.5%] lg:left-[56%] lg:mt-0 lg:block lg:h-[91%] lg:w-[44%]">
