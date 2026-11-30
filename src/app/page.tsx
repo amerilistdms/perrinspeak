@@ -60,7 +60,7 @@ function BracketLabel({ children }: { children: string }) {
 export default function Page() {
   return (
     <>
-      <section className="relative flex min-h-svh items-end overflow-hidden lg:min-h-[900px]">
+      <section className="relative flex min-h-[700px] items-end overflow-hidden md:min-h-[730px] lg:min-h-[900px]">
         <Image
           src="/images/hero.png"
           alt=""
@@ -89,8 +89,8 @@ export default function Page() {
               properties throughout New York’s Hudson Valley region.
             </p>
             <div className="flex flex-wrap gap-3 lg:w-[330px] lg:justify-between">
-              <GoldLink href="#homes">View Available Properties</GoldLink>
-              <GoldLink href="#contact" variant="light">
+              <GoldLink href="/rentals">View Available Properties</GoldLink>
+              <GoldLink href="/contact" variant="light">
                 Contact Us
               </GoldLink>
             </div>
@@ -123,7 +123,7 @@ export default function Page() {
               our available properties, we’re here to help.
             </p>
             <div className="mt-12 lg:mt-16">
-              <GoldLink href="#homes">View Available Properties</GoldLink>
+              <GoldLink href="/rentals">View Available Properties</GoldLink>
             </div>
           </div>
         </div>
@@ -233,8 +233,8 @@ export default function Page() {
               Your Next Home Could Be Waiting
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
-              <GoldLink href="#homes">View Available Properties</GoldLink>
-              <GoldLink href="#contact" variant="light">
+              <GoldLink href="/rentals">View Available Properties</GoldLink>
+              <GoldLink href="/contact" variant="light">
                 Contact Us
               </GoldLink>
             </div>
@@ -244,23 +244,28 @@ export default function Page() {
             <img
               src="/images/logo.png"
               alt="Perrins Peak LLC"
-              className="h-10 w-auto max-w-full mix-blend-screen sm:h-12"
+              width={460}
+              height={48}
+              className="h-12 w-auto max-w-none shrink-0 self-start mix-blend-screen"
             />
             <div className="flex flex-wrap gap-8 sm:gap-10 lg:gap-14">
               <div className="flex min-w-[124px] flex-col gap-[11px]">
                 <BracketLabel>Explore</BracketLabel>
-                <Link href="#homes" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
+                <Link href="/rentals" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
                   Available Rentals
                 </Link>
-                <Link href="#about" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
+                <Link href="/about" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
                   Our Approach
                 </Link>
               </div>
               <div className="flex min-w-[96px] flex-col gap-[11px]">
                 <BracketLabel>Connect</BracketLabel>
-                <Link href="#contact" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
+                <Link href="/contact" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
                   Contact Us
                 </Link>
+                <a href="tel:+18458738746" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
+                  845-873-8746
+                </a>
                 <Link href="#top" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
                   Back to top
                 </Link>
@@ -268,16 +273,16 @@ export default function Page() {
               <div className="flex flex-col gap-[11px]">
                 <BracketLabel>Social</BracketLabel>
                 <div className="flex gap-[11px]">
-                  <a href="#contact" aria-label="Facebook" className="transition-opacity hover:opacity-70">
+                  <a href="/contact" aria-label="Facebook" className="transition-opacity hover:opacity-70">
                     <img src="/images/facebook.svg" alt="" width={24} height={24} />
                   </a>
-                  <a href="#contact" aria-label="Instagram" className="transition-opacity hover:opacity-70">
+                  <a href="/contact" aria-label="Instagram" className="transition-opacity hover:opacity-70">
                     <img src="/images/instagram.svg" alt="" width={24} height={24} />
                   </a>
-                  <a href="#contact" aria-label="TikTok" className="transition-opacity hover:opacity-70">
+                  <a href="/contact" aria-label="TikTok" className="transition-opacity hover:opacity-70">
                     <img src="/images/tiktok.svg" alt="" width={24} height={24} />
                   </a>
-                  <a href="#contact" aria-label="LinkedIn" className="transition-opacity hover:opacity-70">
+                  <a href="/contact" aria-label="LinkedIn" className="transition-opacity hover:opacity-70">
                     <img src="/images/linkedin.svg" alt="" width={24} height={24} />
                   </a>
                 </div>
