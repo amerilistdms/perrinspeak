@@ -43,18 +43,18 @@ export function SiteHeader() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[82px] w-full max-w-[1440px] items-center gap-5 px-4 sm:px-6 lg:px-[50px]">
+        <div className="mx-auto flex h-[92px] w-full max-w-[1440px] items-center gap-5 px-4 sm:px-6 lg:px-[50px]">
           <Link href="/" className="shrink-0">
             <img
               src="/images/logo.png"
               alt="Perrins Peak LLC"
-              width={228}
-              height={28}
-              className="h-7 w-auto max-w-none shrink-0 mix-blend-screen"
+              width={400}
+              height={42}
+              className="h-auto w-[min(300px,64vw)] shrink-0 mix-blend-screen md:w-[340px] xl:w-[400px]"
             />
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-[26px] lg:flex" aria-label="Primary">
+          <nav className="ml-auto hidden items-center gap-5 xl:gap-[26px] lg:flex" aria-label="Primary">
             {nav.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass(item.href === pathname)}>
                 {item.label}
