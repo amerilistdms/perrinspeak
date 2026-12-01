@@ -52,10 +52,40 @@ export function ContactForm({
   tone?: "light" | "dark";
 }) {
   const [sent, setSent] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
+    const data = new FormData(event.currentTarget);
+    if (String(data.get("company_website") || "").trim()) return;
+
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          email: data.get("email"),
+          phone: data.get("phone"),
+          property: data.get("property"),
+          reason: data.get("reason"),
+          message: data.get("message"),
+        }),
+      });
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
+        setError(result.error || "The message could not be sent. Please try again.");
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError("The message could not be sent. Please try again.");
+    } finally {
+      setPending(false);
+    }
   }
 
   if (sent) {
@@ -71,6 +101,7 @@ export function ContactForm({
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-8">
+      <input name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <Field label="Full Name (required)" tone={tone}>
           <input name="name" required autoComplete="name" className={controlClass} />
@@ -102,8 +133,13 @@ export function ContactForm({
           </Field>
         </div>
       </div>
-      <button type="submit" className={`${buttonClass} self-start`}>
-        Send Message
+      {error ? (
+        <p className={`font-mono text-[15px] leading-[24.75px] ${tone === "light" ? "text-[#9b2c2c]" : "text-[#f0c7c7]"}`} role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button type="submit" className={`${buttonClass} self-start`} disabled={pending}>
+        {pending ? "Sending" : "Send Message"}
       </button>
     </form>
   );

@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FormSlot } from "@/components/form-123";
 import { GoldLink } from "@/components/gold-link";
 import { ContactForm } from "@/components/inquiry-forms";
 import { SiteFooter } from "@/components/site-footer";
-import { form123 } from "@/lib/form-123";
 
 export const metadata: Metadata = {
   title: "Available Rentals | Perrins Peak Properties",
@@ -124,9 +122,7 @@ export default function RentalsPage() {
             </GoldLink>
           </div>
           <div className="bg-[#eee] p-6 sm:p-8">
-            <FormSlot formId={form123.contact}>
-              <ContactForm defaultReason="Available rental" tone="light" />
-            </FormSlot>
+            <ContactForm defaultReason="Available rental" tone="light" />
           </div>
         </div>
       </section>
