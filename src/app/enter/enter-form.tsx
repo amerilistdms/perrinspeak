@@ -16,8 +16,7 @@ export function EnterForm() {
         height={130}
         className="mx-auto h-auto w-full max-w-[280px] mix-blend-screen"
       />
-      <h1 className="mt-8 text-center text-3xl font-semibold tracking-[-0.04em]">Private site</h1>
-      <p className="mt-3 text-center font-mono text-sm leading-6 text-[#aac0c8]">
+      <p className="mt-8 text-center font-mono text-sm leading-6 text-[#aac0c8]">
         Enter the password to view Perrins Peak Properties.
       </p>
       <input type="hidden" name="next" value={next} />

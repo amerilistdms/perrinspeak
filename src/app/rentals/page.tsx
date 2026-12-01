@@ -32,7 +32,14 @@ const collage = [
 export default function RentalsPage() {
   return (
     <>
-      <section className="relative flex min-h-[700px] flex-col px-4 pb-16 pt-28 sm:px-6 md:min-h-[730px] lg:min-h-[900px] lg:px-[50px] lg:pb-16 lg:pt-40">
+      <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:min-h-[900px] lg:px-[50px] lg:pb-16 lg:pt-40">
+        <img
+          src="/images/rentals-figure.svg"
+          alt=""
+          width={485}
+          height={469}
+          className="pointer-events-none absolute -right-6 bottom-0 hidden h-auto w-[280px] -scale-y-100 opacity-25 md:block lg:hidden"
+        />
         <div className="relative mx-auto grid w-full max-w-[1340px] items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,510px)] lg:gap-x-6">
           <div className="max-w-[861px]">
             <h1 className="text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
@@ -47,15 +54,16 @@ export default function RentalsPage() {
               alt=""
               width={485}
               height={469}
-              className="pointer-events-none mx-auto mt-6 h-auto w-[min(420px,72%)] -scale-y-100"
+              className="pointer-events-none mx-auto mt-6 hidden h-auto w-[min(420px,72%)] -scale-y-100 lg:block"
             />
           </div>
-          <div className="relative h-[240px] overflow-hidden sm:h-[320px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[360px]">
+          <div className="grid items-start gap-6 md:grid-cols-[minmax(0,352px)_minmax(0,1fr)] md:gap-8 lg:contents">
+          <div className="relative h-[206px] overflow-hidden sm:h-[240px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[360px]">
             <Image
               src="/images/rentals-hero.png"
               alt="A family unpacking boxes in a bright living room"
               fill
-              sizes="(min-width: 1024px) 510px, 100vw"
+              sizes="(min-width: 1024px) 510px, 50vw"
               className="object-cover"
               priority
             />
@@ -67,6 +75,7 @@ export default function RentalsPage() {
             <p>
               Browse our current listings below to explore available homes, view property details, and learn more about scheduling a showing.
             </p>
+          </div>
           </div>
         </div>
       </section>

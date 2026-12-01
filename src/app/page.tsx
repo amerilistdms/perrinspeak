@@ -200,11 +200,11 @@ export default function Page() {
             <br />
             Perrins Peak Properties?
           </h2>
-          <div className="grid gap-6 md:grid-cols-2 lg:gap-[60px]">
+          <div className="grid gap-6 xl:grid-cols-2 xl:gap-[60px]">
             {reasons.map((reason) => (
               <article
                 key={reason.title}
-                className="group relative overflow-hidden bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(7,21,34,0.12)] sm:p-6"
+                className="group relative bg-white p-5 transition duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(7,21,34,0.12)] sm:p-6"
               >
                 <Image
                   src="/images/card-corner.svg"
@@ -224,7 +224,7 @@ export default function Page() {
                       className="object-cover"
                     />
                   </div>
-                  <h3 className="text-[clamp(1.25rem,2vw,25px)] font-semibold leading-7 tracking-[-0.875px] transition-colors group-hover:text-[#b38a44]">
+                  <h3 className="min-w-0 text-[clamp(1.25rem,2vw,25px)] font-semibold leading-7 tracking-[-0.875px] transition-colors group-hover:text-[#b38a44]">
                     {reason.title}
                   </h3>
                 </div>

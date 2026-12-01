@@ -85,24 +85,26 @@ export function SiteHeader() {
       {open ? (
         <nav
           aria-label="Primary"
-          className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-[#071522] px-6 xl:hidden"
+          className="fixed inset-x-0 top-[76px] z-30 border-b border-[#345063] bg-[#091b2a] px-6 py-6 shadow-[0_18px_40px_rgba(0,0,0,0.28)] sm:top-[92px] xl:hidden"
         >
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`text-center text-sm font-semibold uppercase tracking-[0.44px] ${
-                item.href === pathname ? "text-[#b38a44]" : "text-[#f5f7f5]"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <GoldLink href="/apply">Apply</GoldLink>
-            <GoldLink href="/contact" variant="light">
-              Contact Us
-            </GoldLink>
+          <div className="mx-auto flex w-full max-w-[420px] flex-col items-stretch gap-2">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`px-2 py-3 text-sm font-semibold uppercase tracking-[0.44px] ${
+                  item.href === pathname ? "text-[#b38a44]" : "text-[#f5f7f5]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-2 flex flex-wrap gap-3">
+              <GoldLink href="/apply">Apply</GoldLink>
+              <GoldLink href="/contact" variant="light">
+                Contact Us
+              </GoldLink>
+            </div>
           </div>
         </nav>
       ) : null}
