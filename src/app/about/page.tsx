@@ -55,7 +55,7 @@ export default function AboutPage() {
             Perrins Peak Properties is a privately owned residential real estate company focused on
             property ownership, leasing, and maintaining quality rental homes.
           </p>
-          <h1 className="mt-auto max-w-[1100px] text-[clamp(3rem,7.8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          <h1 className="mt-auto max-w-[1100px] text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
             Locally Focused.
             <br />
             Privately Owned.
@@ -68,7 +68,7 @@ export default function AboutPage() {
       </section>
 
       <section className="py-16 sm:py-20 lg:py-[100px]">
-        <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,735px)_minmax(0,1fr)] lg:gap-[100px] lg:px-[50px]">
+        <div className="mx-auto grid w-full max-w-[1440px] gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)] lg:gap-10 lg:px-[50px] xl:gap-[100px]">
           <p className="text-[clamp(1.35rem,2.2vw,31.7px)] font-medium leading-[1.24] tracking-[-0.036em]">
             Operating under <span className="text-[#b38a44]">Perrins Peak LLC</span>, our company
             takes a hands on approach to real estate ownership with an emphasis on responsible
@@ -109,7 +109,7 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-white py-16 text-[#071522] sm:py-20 lg:py-[100px]">
-        <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[525px_minmax(0,1fr)] lg:gap-[72px] lg:px-[50px]">
+        <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,525px)_minmax(0,1fr)] lg:gap-[72px] lg:px-[50px]">
           <div className="relative h-[320px] overflow-hidden sm:h-[420px] lg:h-[573px]">
             <Image
               src="/images/hudson-valley.png"

@@ -34,6 +34,8 @@ export function SiteHeader() {
     setOpen(false);
   }, [pathname]);
 
+  if (pathname === "/enter") return null;
+
   return (
     <>
       <header
@@ -43,18 +45,18 @@ export function SiteHeader() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-[92px] w-full max-w-[1440px] items-center gap-5 px-4 sm:px-6 lg:px-[50px]">
-          <Link href="/" className="shrink-0">
+        <div className="mx-auto flex h-[76px] w-full max-w-[1440px] items-center gap-3 px-4 sm:h-[92px] sm:gap-5 sm:px-6 xl:px-[50px]">
+          <Link href="/" className="min-w-0 shrink">
             <img
               src="/images/logo.png"
               alt="Perrins Peak LLC"
               width={400}
               height={42}
-              className="h-auto w-[min(300px,64vw)] shrink-0 mix-blend-screen md:w-[340px] xl:w-[400px]"
+              className="h-auto w-[min(190px,54vw)] mix-blend-screen sm:w-[230px] md:w-[280px] xl:w-[320px] 2xl:w-[400px]"
             />
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-5 xl:gap-[26px] lg:flex" aria-label="Primary">
+          <nav className="ml-auto hidden items-center gap-4 xl:flex 2xl:gap-[26px]" aria-label="Primary">
             {nav.map((item) => (
               <Link key={item.href} href={item.href} className={linkClass(item.href === pathname)}>
                 {item.label}
@@ -62,7 +64,7 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden items-center gap-3 lg:ml-5 lg:flex">
+          <div className="ml-auto hidden items-center gap-3 xl:ml-5 xl:flex">
             <GoldLink href="/apply">Apply</GoldLink>
             <GoldLink href="/contact" variant="light">
               Contact Us
@@ -71,7 +73,7 @@ export function SiteHeader() {
 
           <button
             type="button"
-            className="ml-auto text-[11px] font-semibold uppercase tracking-[0.44px] text-[#f5f7f5] lg:hidden"
+            className="ml-auto shrink-0 text-[11px] font-semibold uppercase tracking-[0.44px] text-[#f5f7f5] xl:hidden"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
@@ -83,7 +85,7 @@ export function SiteHeader() {
       {open ? (
         <nav
           aria-label="Primary"
-          className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-[#071522] px-6 lg:hidden"
+          className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-8 bg-[#071522] px-6 xl:hidden"
         >
           {nav.map((item) => (
             <Link

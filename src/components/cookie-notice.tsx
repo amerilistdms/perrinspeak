@@ -1,10 +1,12 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const storageKey = "perrins-peak-cookies";
 
 export function CookieNotice() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -16,11 +18,12 @@ export function CookieNotice() {
     setVisible(false);
   }
 
-  if (!visible) return null;
+  if (!visible || pathname === "/enter") return null;
 
   return (
-    <aside className="fixed bottom-4 right-4 z-40 flex w-[min(410px,calc(100vw-2rem))] items-end gap-3.5 border border-[#345063] bg-[#102231] p-4">
-      <div className="min-w-0 flex-1">
+    <aside className="fixed inset-x-0 bottom-0 z-40 border-t border-[#345063] bg-[#102231] px-4 py-3 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0">
         <p className="text-[11px] font-semibold uppercase leading-[18.15px] tracking-[0.44px] text-[#aac0c8]">
           <span aria-hidden="true">[</span>
           <span className="text-[#b38a44]">Cookies</span>
@@ -45,6 +48,7 @@ export function CookieNotice() {
         >
           Accept
         </button>
+      </div>
       </div>
     </aside>
   );

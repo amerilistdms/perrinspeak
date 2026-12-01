@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <section className="flex min-h-[560px] flex-col justify-end px-4 pb-12 pt-28 sm:px-6 lg:h-[684px] lg:px-[50px] lg:pb-[100px]">
         <div className="mx-auto grid w-full max-w-[1340px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_431px]">
-          <h1 className="max-w-[754px] text-[clamp(3rem,7vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          <h1 className="max-w-[754px] text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
             We’d Love to
             <br />
             Hear From You
@@ -32,8 +32,8 @@ export default function ContactPage() {
       </section>
 
       <section className="px-4 pb-16 sm:px-6 lg:px-[50px] lg:pb-[118px]">
-        <div className="mx-auto flex w-full max-w-[1340px] flex-col bg-white text-[#071522] md:flex-row">
-          <div className="relative min-h-[360px] md:w-[470px] md:shrink-0">
+        <div className="mx-auto flex w-full max-w-[1340px] flex-col bg-white text-[#071522] lg:flex-row">
+          <div className="relative min-h-[280px] sm:min-h-[360px] lg:w-[42%] lg:max-w-[470px] lg:shrink-0">
             <Image
               src="/images/contact-portrait.png"
               alt="A Perrins Peak Properties representative speaking with a resident"
@@ -89,7 +89,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="relative h-[470px] overflow-hidden">
+      <section className="relative h-[340px] overflow-hidden sm:h-[420px] lg:h-[470px]">
         <Image
           src="/images/contact-banner.png"
           alt="Homes in a wooded Hudson Valley neighborhood"

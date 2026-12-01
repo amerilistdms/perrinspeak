@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BackToTop } from "@/components/back-to-top";
 import { GoldLink } from "@/components/gold-link";
 
 export const metadata: Metadata = {
@@ -80,7 +81,7 @@ export default function Page() {
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(4,12,20,0.72)_0%,rgba(4,12,20,0)_55%)]" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col px-4 pb-12 pt-28 sm:px-6 sm:pt-36 lg:px-[50px] lg:pb-[106px] lg:pt-[205px]">
-          <h1 className="max-w-[930px] text-[clamp(3.4rem,8.7vw,125.3px)] font-semibold leading-[0.86] tracking-[-0.06em] text-[#f5f7f5]">
+          <h1 className="max-w-[930px] text-[clamp(2.35rem,11vw,125.3px)] font-semibold leading-[0.86] tracking-[-0.06em] text-[#f5f7f5]">
             Welcome to
             <br />
             Perrins Peak
@@ -95,7 +96,7 @@ export default function Page() {
               We are a privately owned real estate company specializing in residential rental
               properties throughout New York’s Hudson Valley region.
             </p>
-            <div className="flex flex-wrap gap-3 lg:w-[330px] lg:justify-between">
+            <div className="flex flex-wrap gap-3 lg:shrink-0">
               <GoldLink href="/rentals">View Available Properties</GoldLink>
               <GoldLink href="/contact" variant="light">
                 Contact Us
@@ -234,7 +235,7 @@ export default function Page() {
       </section>
 
       <section id="contact" className="border-t border-[#345063] bg-[#091b2a] px-4 pb-8 pt-16 sm:px-6 sm:pt-20 lg:px-[50px] lg:pt-[110px]">
-        <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-14 lg:min-h-[220px] lg:flex-row lg:items-center lg:justify-between">
+        <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-14 xl:min-h-[220px] xl:flex-row xl:items-center xl:justify-between">
           <div className="max-w-[707px]">
             <h2 className="max-w-[587px] text-[clamp(2.75rem,5.2vw,74.9px)] font-semibold leading-[0.94] tracking-[-0.056em]">
               Your Next Home Could Be Waiting
@@ -253,7 +254,7 @@ export default function Page() {
               alt="Perrins Peak LLC"
               width={460}
               height={48}
-              className="h-12 w-auto max-w-none shrink-0 self-start mix-blend-screen"
+              className="h-10 w-auto max-w-full mix-blend-screen sm:h-12"
             />
             <div className="flex flex-wrap gap-8 sm:gap-10 lg:gap-14">
               <div className="flex min-w-[124px] flex-col gap-[11px]">
@@ -276,26 +277,7 @@ export default function Page() {
                 <a href="tel:+18458738746" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
                   845-873-8746
                 </a>
-                <Link href="#top" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
-                  Back to top
-                </Link>
-              </div>
-              <div className="flex flex-col gap-[11px]">
-                <BracketLabel>Social</BracketLabel>
-                <div className="flex gap-[11px]">
-                  <a href="/contact" aria-label="Facebook" className="transition-opacity hover:opacity-70">
-                    <img src="/images/facebook.svg" alt="" width={24} height={24} />
-                  </a>
-                  <a href="/contact" aria-label="Instagram" className="transition-opacity hover:opacity-70">
-                    <img src="/images/instagram.svg" alt="" width={24} height={24} />
-                  </a>
-                  <a href="/contact" aria-label="TikTok" className="transition-opacity hover:opacity-70">
-                    <img src="/images/tiktok.svg" alt="" width={24} height={24} />
-                  </a>
-                  <a href="/contact" aria-label="LinkedIn" className="transition-opacity hover:opacity-70">
-                    <img src="/images/linkedin.svg" alt="" width={24} height={24} />
-                  </a>
-                </div>
+                <BackToTop className="text-left text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]" />
               </div>
             </div>
           </div>

@@ -14,7 +14,7 @@ export default function ApplyPage() {
     <>
       <section className="flex min-h-[700px] flex-col justify-end px-4 pb-16 pt-28 sm:px-6 md:min-h-[730px] lg:min-h-[900px] lg:px-[50px] lg:pb-24 lg:pt-[170px]">
         <div className="mx-auto grid w-full max-w-[1340px] items-end gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,460px)]">
-          <h1 className="text-[clamp(3rem,7vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          <h1 className="text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
             Rental
             <br />
             Application

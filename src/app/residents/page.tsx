@@ -15,7 +15,7 @@ export default function ResidentsPage() {
     <>
       <section className="flex min-h-[700px] flex-col justify-end px-4 pb-16 pt-28 sm:px-6 md:min-h-[730px] lg:min-h-[900px] lg:px-[50px] lg:pb-[118px] lg:pt-[170px]">
         <div className="mx-auto flex w-full max-w-[1340px] flex-col gap-12 lg:gap-[71px]">
-          <h1 className="max-w-[1080px] text-[clamp(3rem,7vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          <h1 className="max-w-[1080px] text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
             Helpful Information
             <br />
             for Current and

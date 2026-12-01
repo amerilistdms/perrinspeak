@@ -35,7 +35,7 @@ export default function RentalsPage() {
       <section className="relative flex min-h-[700px] flex-col px-4 pb-16 pt-28 sm:px-6 md:min-h-[730px] lg:min-h-[900px] lg:px-[50px] lg:pb-16 lg:pt-40">
         <div className="relative mx-auto grid w-full max-w-[1340px] items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,510px)] lg:gap-x-6">
           <div className="max-w-[861px]">
-            <h1 className="text-[clamp(3rem,7vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
+            <h1 className="text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
               Find Your Next
               <br />
               Place to Call
@@ -72,7 +72,7 @@ export default function RentalsPage() {
       </section>
 
       <section className="bg-[#091b2a] px-4 py-16 sm:px-6 sm:py-20 lg:px-[50px] lg:py-[100px]">
-        <div className="mx-auto grid w-full max-w-[1340px] items-stretch gap-12 lg:grid-cols-[625px_minmax(0,1fr)] lg:gap-[72px]">
+        <div className="mx-auto grid w-full max-w-[1340px] items-stretch gap-12 lg:grid-cols-[minmax(0,625px)_minmax(0,1fr)] lg:gap-[72px]">
           <div className="flex flex-col gap-10 lg:gap-16">
             <h2 className="max-w-[498px] text-[clamp(2.5rem,5vw,72px)] font-semibold leading-[0.94] tracking-[-0.055em]">
               Explore Our Current Listings
@@ -87,8 +87,8 @@ export default function RentalsPage() {
                     key={item}
                     className="flex items-center justify-between gap-4 border-b border-[#345063] py-4 font-mono text-[15px] leading-[24.75px]"
                   >
-                    {item}
-                    <img src="/images/check.svg" alt="" width={24} height={24} />
+                    <span className="min-w-0 flex-1">{item}</span>
+                    <img src="/images/check.svg" alt="" width={24} height={24} className="shrink-0" />
                   </li>
                 ))}
               </ul>

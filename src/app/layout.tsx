@@ -40,20 +40,11 @@ export const metadata: Metadata = {
     siteName: "Perrins Peak Properties",
     title: "Perrins Peak Properties | Hudson Valley Rentals",
     description,
-    images: [
-      {
-        url: "/images/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Perrins Peak LLC Real Estate Holdings",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Perrins Peak Properties | Hudson Valley Rentals",
     description,
-    images: ["/images/og.png"],
   },
   robots: {
     index: true,

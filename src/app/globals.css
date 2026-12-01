@@ -11,6 +11,11 @@
   --color-deep: #091b2a;
 }
 
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
 body {
   background: var(--color-night);
   color: var(--color-ink);
