@@ -33,13 +33,6 @@ export default function RentalsPage() {
   return (
     <>
       <section className="relative overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:min-h-[900px] lg:px-[50px] lg:pb-16 lg:pt-40">
-        <img
-          src="/images/rentals-figure.svg"
-          alt=""
-          width={485}
-          height={469}
-          className="pointer-events-none absolute -right-6 bottom-0 hidden h-auto w-[280px] -scale-y-100 opacity-25 md:block lg:hidden"
-        />
         <div className="relative mx-auto grid w-full max-w-[1340px] items-start gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,510px)] lg:gap-x-6">
           <div className="max-w-[861px]">
             <h1 className="text-[clamp(2.35rem,8vw,112px)] font-semibold leading-[0.9] tracking-[-0.06em]">
@@ -54,7 +47,7 @@ export default function RentalsPage() {
               alt=""
               width={485}
               height={469}
-              className="pointer-events-none mx-auto mt-6 hidden h-auto w-[min(420px,72%)] -scale-y-100 lg:block"
+              className="pointer-events-none mx-auto mt-6 hidden h-auto w-[min(420px,72%)] -scale-y-100 xl:block"
             />
           </div>
           <div className="grid items-start gap-6 md:grid-cols-[minmax(0,352px)_minmax(0,1fr)] md:gap-8 lg:contents">
