@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { RentalApplicationForm } from "@/components/rental-application-form";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Rental Application | Perrins Peak Properties",
+  title: "Rental Application",
   description:
     "Apply for a Perrins Peak Properties rental. Share your contact details, the home you are interested in, and a few details about your household.",
 };
@@ -22,6 +23,13 @@ export default function ApplyPage() {
             <p>Perrins Peak LLC | New York residential properties</p>
             <p>
               Complete one application per adult applicant. All applications are reviewed in accordance with applicable laws and established rental criteria.
+            </p>
+            <p>
+              Read the{" "}
+              <Link href="/privacy-policy" className="text-[#b38a44] underline underline-offset-2">
+                Privacy Policy
+              </Link>{" "}
+              before you apply.
             </p>
           </div>
         </div>

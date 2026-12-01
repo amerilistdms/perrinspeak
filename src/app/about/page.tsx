@@ -4,7 +4,7 @@ import { GoldLink } from "@/components/gold-link";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "About Us | Perrins Peak Properties",
+  title: "About Us",
   description:
     "Perrins Peak Properties is a privately owned residential real estate company focused on property ownership, leasing, and maintaining quality rental homes.",
 };

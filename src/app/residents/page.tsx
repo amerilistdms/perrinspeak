@@ -5,7 +5,7 @@ import { GoldLink } from "@/components/gold-link";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Resident Information | Perrins Peak Properties",
+  title: "Resident Information",
   description:
     "General information for current and future Perrins Peak Properties residents, including leasing, maintenance requests, and fair housing.",
 };

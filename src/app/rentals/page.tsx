@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/inquiry-forms";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Available Rentals | Perrins Peak Properties",
+  title: "Available Rentals",
   description:
     "Browse current residential rental listings from Perrins Peak Properties and inquire about a home in New York’s Hudson Valley.",
 };

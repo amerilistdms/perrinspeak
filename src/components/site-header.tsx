@@ -62,8 +62,11 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="ml-auto hidden lg:ml-5 lg:block">
-            <GoldLink href="/contact">Contact Us</GoldLink>
+          <div className="ml-auto hidden items-center gap-3 lg:ml-5 lg:flex">
+            <GoldLink href="/apply">Apply</GoldLink>
+            <GoldLink href="/contact" variant="light">
+              Contact Us
+            </GoldLink>
           </div>
 
           <button
@@ -93,7 +96,12 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <GoldLink href="/contact">Contact Us</GoldLink>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <GoldLink href="/apply">Apply</GoldLink>
+            <GoldLink href="/contact" variant="light">
+              Contact Us
+            </GoldLink>
+          </div>
         </nav>
       ) : null}
     </>

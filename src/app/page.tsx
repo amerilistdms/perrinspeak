@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { GoldLink } from "@/components/gold-link";
+
+export const metadata: Metadata = {
+  title: { absolute: "Perrins Peak Properties | Hudson Valley Rentals" },
+  description:
+    "Privately owned residential rentals throughout New York’s Hudson Valley. Quality homes and a straightforward place to call home.",
+};
 
 const propertyLines = [
   {
@@ -260,6 +267,9 @@ export default function Page() {
               </div>
               <div className="flex min-w-[96px] flex-col gap-[11px]">
                 <BracketLabel>Connect</BracketLabel>
+                <Link href="/apply" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
+                  Apply
+                </Link>
                 <Link href="/contact" className="text-xs font-normal uppercase leading-[19.8px] tracking-[0.42px] transition-colors hover:text-[#b38a44]">
                   Contact Us
                 </Link>
@@ -293,7 +303,12 @@ export default function Page() {
 
         <div className="mx-auto mt-16 flex w-full max-w-[1340px] flex-col gap-2 border-t border-[#345063] pt-5 font-mono text-[10px] leading-[16.5px] text-[#aac0c8] sm:flex-row sm:justify-between">
           <p>© 2026 Perrins Peak Properties</p>
-          <p>Hudson Valley, New York</p>
+          <div className="flex gap-6">
+            <p>Hudson Valley, New York</p>
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#b38a44]">
+              Privacy Policy
+            </Link>
+          </div>
         </div>
       </section>
     </>

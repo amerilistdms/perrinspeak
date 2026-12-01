@@ -5,7 +5,7 @@ import { ContactFormPanel } from "@/components/contact-form-panel";
 import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Perrins Peak Properties",
+  title: "Contact Us",
   description:
     "Contact Perrins Peak Properties about an available rental, a leasing question, or assistance as a current resident.",
 };

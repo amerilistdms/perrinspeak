@@ -24,6 +24,7 @@ export function SiteFooter() {
           </h2>
           <div className="mt-8 flex flex-wrap gap-3">
             <GoldLink href="/rentals">View Available Properties</GoldLink>
+            <GoldLink href="/apply">Apply</GoldLink>
             <GoldLink href="/contact" variant="light">
               Contact Us
             </GoldLink>
@@ -49,6 +50,9 @@ export function SiteFooter() {
             </div>
             <div className="flex min-w-[96px] flex-col gap-[11px]">
               <BracketLabel>Connect</BracketLabel>
+              <Link href="/apply" className={linkClass}>
+                Apply
+              </Link>
               <Link href="/contact" className={linkClass}>
                 Contact Us
               </Link>
@@ -82,7 +86,9 @@ export function SiteFooter() {
       <div className="mx-auto mt-16 flex w-full max-w-[1340px] flex-col gap-3 border-t border-[#345063] pt-5 font-mono text-[10px] leading-[16.5px] text-[#aac0c8] sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 Perrins Peak Properties</p>
         <div className="flex gap-6">
-          <p>Privacy Policy</p>
+          <Link href="/privacy-policy" className="transition-colors duration-300 ease-in-out hover:text-[#b38a44]">
+            Privacy Policy
+          </Link>
           <p>Terms & Conditions</p>
         </div>
       </div>
