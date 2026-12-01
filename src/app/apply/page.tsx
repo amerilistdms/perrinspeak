@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { FormSlot } from "@/components/form-123";
 import { RentalApplicationForm } from "@/components/rental-application-form";
 import { SiteFooter } from "@/components/site-footer";
-import { form123 } from "@/lib/form-123";
 
 export const metadata: Metadata = {
   title: "Rental Application | Perrins Peak Properties",
@@ -31,9 +29,7 @@ export default function ApplyPage() {
 
       <section className="bg-white px-4 py-16 text-[#071522] sm:px-6 sm:py-20 lg:px-[50px] lg:py-[100px]">
         <div className="mx-auto w-full max-w-[860px] bg-[#eee] p-6 sm:p-10">
-          <FormSlot formId={form123.application}>
-            <RentalApplicationForm />
-          </FormSlot>
+          <RentalApplicationForm />
         </div>
       </section>
 

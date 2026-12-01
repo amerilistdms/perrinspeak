@@ -1,6 +1,15 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, PointerEvent, useEffect, useRef, useState } from "react";
+
+function drawnSignature(value: string) {
+  try {
+    const points = JSON.parse(value) as unknown;
+    return Array.isArray(points) && points.filter((point) => point !== -1).length >= 20;
+  } catch {
+    return false;
+  }
+}
 
 const buttonClass =
   "inline-flex min-h-10 w-fit items-center justify-center self-start rounded bg-[#b38a44] px-3.5 text-xs font-semibold uppercase leading-[19.8px] tracking-[0.3px] text-[#071522] transition-colors duration-300 ease-in-out hover:bg-[#d3b67d]";
@@ -46,6 +55,114 @@ function Section({
   );
 }
 
+function SignaturePad() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const drawing = useRef(false);
+  const points = useRef<number[]>([]);
+
+  function paint() {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = "#1e211f";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    let open = false;
+    for (let index = 0; index < points.current.length; ) {
+      if (points.current[index] === -1) {
+        open = false;
+        index += 1;
+        continue;
+      }
+      const x = (points.current[index] / 400) * width;
+      const y = (points.current[index + 1] / 80) * height;
+      if (!open) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      open = true;
+      index += 2;
+    }
+    ctx.stroke();
+  }
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const fit = () => {
+      const ratio = window.devicePixelRatio || 1;
+      const bounds = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.round(bounds.width * ratio));
+      canvas.height = Math.max(1, Math.round(bounds.height * ratio));
+      paint();
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
+  function remember() {
+    if (inputRef.current) inputRef.current.value = JSON.stringify(points.current);
+    paint();
+  }
+
+  function pointFrom(event: PointerEvent<HTMLCanvasElement>) {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = Math.round(((event.clientX - bounds.left) / bounds.width) * 400);
+    const y = Math.round(((event.clientY - bounds.top) / bounds.height) * 80);
+    return [Math.max(0, Math.min(400, x)), Math.max(0, Math.min(80, y))];
+  }
+
+  function start(event: PointerEvent<HTMLCanvasElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drawing.current = true;
+    if (points.current.length) points.current.push(-1);
+    const [x, y] = pointFrom(event);
+    points.current.push(x, y);
+    remember();
+  }
+
+  function move(event: PointerEvent<HTMLCanvasElement>) {
+    if (!drawing.current) return;
+    const [x, y] = pointFrom(event);
+    points.current.push(x, y);
+    remember();
+  }
+
+  function stop() {
+    drawing.current = false;
+  }
+
+  function clear() {
+    points.current = [];
+    remember();
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <canvas
+        ref={canvasRef}
+        aria-label="Applicant signature"
+        className="h-32 w-full touch-none rounded bg-white"
+        onPointerDown={start}
+        onPointerMove={move}
+        onPointerUp={stop}
+        onPointerCancel={stop}
+      />
+      <input ref={inputRef} name="signature" required className="hidden" />
+      <button type="button" onClick={clear} className="w-fit text-[11px] font-semibold uppercase tracking-[0.44px] text-[#b38a44]">
+        Clear signature
+      </button>
+    </div>
+  );
+}
+
 function Choice({
   type,
   name,
@@ -69,12 +186,53 @@ function Choice({
 
 export function RentalApplicationForm() {
   const [sent, setSent] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     if (String(data.get("company_website") || "").trim()) return;
-    setSent(true);
+
+    const payload: Record<string, string | string[]> = {};
+    for (const [key, value] of data.entries()) {
+      if (typeof value !== "string" || key === "incomeSources") continue;
+      payload[key] = value;
+    }
+    payload.incomeSources = data.getAll("incomeSources").filter((value): value is string => typeof value === "string");
+
+    if (!data.get("consent")) {
+      setError("Acknowledgment is required.");
+      return;
+    }
+    if (!drawnSignature(String(data.get("signature") || ""))) {
+      setError("Please sign in the signature box.");
+      return;
+    }
+    if (!String(data.get("signedOn") || "").trim()) {
+      setError("The signature date is required.");
+      return;
+    }
+
+    setPending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/application", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
+        setError(result.error || "The application could not be sent. Please try again.");
+        return;
+      }
+      setSent(true);
+    } catch {
+      setError("The application could not be sent. Please try again.");
+    } finally {
+      setPending(false);
+    }
   }
 
   if (sent) {
@@ -275,20 +433,23 @@ export function RentalApplicationForm() {
           name="consent"
           value="yes"
           required
-          label="I acknowledge the above statement and consent to reference verification."
+          label="I acknowledge the above statement and consent to reference verification. *"
         />
-        <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-          <Field label="Applicant signature *">
-            <input name="signature" required className={controlClass} />
-          </Field>
-          <Field label="Date *">
-            <input name="signedOn" type="date" required className={controlClass} />
-          </Field>
-        </div>
+        <Field label="Applicant signature *">
+          <SignaturePad />
+        </Field>
+        <Field label="Date *">
+          <input name="signedOn" type="date" required className={controlClass} />
+        </Field>
       </Section>
 
-      <button type="submit" className={buttonClass}>
-        Submit Application
+      {error ? (
+        <p className="font-mono text-[15px] leading-[24.75px] text-[#9b2c2c]" role="alert">
+          {error}
+        </p>
+      ) : null}
+      <button type="submit" className={buttonClass} disabled={pending}>
+        {pending ? "Sending" : "Submit Application"}
       </button>
     </form>
   );
